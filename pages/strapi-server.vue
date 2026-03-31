@@ -39,10 +39,15 @@
 export default {
   name: 'StrapiServerPage',
 
-  async asyncData({ $axios, error: nuxtError }) {
+  async asyncData({ req }) {
     try {
-      // Запрос к нашему serverMiddleware — не к Strapi напрямую
-      const res = await fetch('/api/strapi/articles', {
+      // На сервере (SSR) нужен абсолютный URL — браузер не знает базу
+      // На клиенте (SPA-навигация) можно относительный
+      const baseUrl = process.server
+        ? `http://127.0.0.1:${process.env.PORT || 3200}`
+        : ''
+
+      const res = await fetch(`${baseUrl}/api/strapi/articles`, {
         headers: { Accept: 'application/json' },
       })
       const articles = await res.json()

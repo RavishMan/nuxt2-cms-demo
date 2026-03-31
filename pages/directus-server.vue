@@ -40,7 +40,11 @@ export default {
 
   async asyncData() {
     try {
-      const res = await fetch('/api/directus/articles', {
+      const baseUrl = process.server
+        ? `http://127.0.0.1:${process.env.PORT || 3200}`
+        : ''
+
+      const res = await fetch(`${baseUrl}/api/directus/articles`, {
         headers: { Accept: 'application/json' },
       })
       const articles = await res.json()
