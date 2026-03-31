@@ -5,9 +5,14 @@
         <nuxt-link to="/" class="header__logo">🧩 CMS Demo <span class="header__v">Nuxt 2</span></nuxt-link>
         <nav class="header__nav">
           <nuxt-link to="/strapi-direct" class="header__link">Strapi Direct</nuxt-link>
-          <nuxt-link to="/strapi-server" class="header__link">Strapi + Middleware</nuxt-link>
-          <nuxt-link to="/directus-server" class="header__link">Directus + Middleware</nuxt-link>
+          <nuxt-link to="/strapi-server" class="header__link">Strapi + MW</nuxt-link>
+          <nuxt-link to="/directus-server" class="header__link">Directus + MW</nuxt-link>
           <nuxt-link to="/directus-direct" class="header__link">Directus Direct</nuxt-link>
+          <span class="header__sep">|</span>
+          <nuxt-link to="/news" class="header__link header__link--bank">Новости</nuxt-link>
+          <nuxt-link to="/documents" class="header__link header__link--bank">Документы</nuxt-link>
+          <nuxt-link to="/vacancies" class="header__link header__link--bank">Вакансии</nuxt-link>
+          <nuxt-link to="/tenders" class="header__link header__link--bank">Тендеры</nuxt-link>
         </nav>
       </div>
     </header>
@@ -84,6 +89,12 @@ body {
 .header__link.nuxt-link-active {
   background: #2d3748;
   color: #e2e8f0;
+}
+
+.header__sep { color: #2d3748; padding: 0 4px; }
+.header__link--bank { color: #60a5fa; }
+.header__link--bank:hover, .header__link--bank.nuxt-link-active {
+  background: rgba(59,130,246,0.1); color: #93c5fd;
 }
 
 .main {

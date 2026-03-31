@@ -31,6 +31,7 @@ export default {
   serverMiddleware: [
     { path: '/api/strapi', handler: '~/server-middleware/strapi.js' },
     { path: '/api/directus', handler: '~/server-middleware/directus.js' },
+    { path: '/api/uzum', handler: '~/server-middleware/uzum.js' },
   ],
 
   build: {},
